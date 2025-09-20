@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High Risk Food Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --header-bg: #00695C;
+            --sidebar-bg: #343a40;
+            --sidebar-text: #c2c7d0;
+            --sidebar-hover-bg: #495057;
+            --sidebar-active-bg: #ffffff;
+            --sidebar-active-text: #212529;
+            --main-bg: #f4f6f9;
+            --border-color: #dee2e6;
+            --primary-blue: #007bff;
+            --button-green: #28a745;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            background-color: var(--main-bg);
+            color: #333;
+            font-size: 14px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #FBC02D;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            height: 40px;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-left .fa-bars {
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .header-right {
+            font-size: 14px;
+        }
+
+        .header-right .fa-house {
+            margin-right: 5px;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            min-height: calc(100vh - 61px);
+        }
+
+        .sidebar nav > ul {
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+        }
+
+        .sidebar nav ul li a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px 10px 20px;
+            border-left: 3px solid transparent;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .sidebar nav > ul > li > a {
+            font-size: 14px;
+        }
+        
+        .sidebar nav ul li a:hover {
+            background-color: var(--sidebar-hover-bg);
+            color: #fff;
+        }
+        
+        .sidebar .chevron {
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .submenu {
+            padding-left: 0;
+            list-style: none;
+            background-color: rgba(0,0,0,0.1);
+        }
+
+        .submenu li a {
+            padding-left: 35px;
+        }
+        
+        .submenu-level2 {
+            list-style: none;
+            padding-left: 0;
+            background-color: rgba(0,0,0,0.1);
+        }
+
+        .submenu-level2 li a {
+            padding-left: 55px;
+        }
+
+        .sidebar nav ul li a.active {
+            background-color: var(--sidebar-active-bg);
+            color: var(--sidebar-active-text);
+            border-left-color: var(--primary-blue);
+        }
+        
+        /* Main Content */
+        .content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .content h1 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-top: 0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .content-panel {
+            background-color: #fff;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-input-group {
+            display: flex;
+        }
+
+        .search-input-group input {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px 0 0 4px;
+            width: 250px;
+            height: 38px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: 1px solid var(--primary-blue);
+            padding: 8px 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .icon-btn {
+            background: #f8f9fa;
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            color: #495057;
+        }
+
+        /* Table */
+        .table-container {
+            padding: 1px; /* To contain table border */
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: normal;
+            vertical-align: middle;
+        }
+
+        thead {
+            background-color: #f8f9fa;
+        }
+
+        th {
+           font-weight: 600;
+           color: #495057;
+        }
+
+        .view-btn {
+            background-color: var(--button-green);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        mark {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: right;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <img src="https://verification.fda.gov.ph/images/FDA_Verif_LOGO.png" alt="FDA Philippines Logo" class="logo">
+            <i class="fa-solid fa-bars"></i>
+            <span>Correction/Addition Request</span>
+        </div>
+        <div class="header-right">
+            <a href="#"><i class="fa-solid fa-house"></i></a> / High Risk Food Products
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-house-chimney icon" style="width: 20px;"></i> Home</a></li>
+                    <li><a href="#">License to Operate (LTO) <i class="fa-solid fa-chevron-right chevron"></i></a></li>
+                    <li><a href="#">Drug Industry <i class="fa-solid fa-chevron-right chevron"></i></a></li>
+                    <li><a href="#">Food Industry <i class="fa-solid fa-chevron-right chevron"></i></a></li>
+                    <li><a href="#">Medical Device Industry <i class="fa-solid fa-chevron-right chevron"></i></a></li>
+                    <li><a href="#">Cosmetic Industry <i class="fa-solid fa-chevron-right chevron"></i></a></li>
+                    <li><a href="#">Household/Urban Pesticide Industry <i class="fa-solid fa-chevron-right chevron"></i></a></li>
+                    <li><a href="#">Household/Urban Hazardous Substances Industry <i class="fa-solid fa-chevron-right chevron"></i></a></li>
+                    <li><a href="#">Toys and Childcare Article Industry <i class="fa-solid fa-chevron-right chevron"></i></a></li>
+                    <li><a href="#">Pest Control Operators <i class="fa-solid fa-chevron-right chevron"></i></a></li>
+                    <li>
+                        <a href="#">Certificate of Product Registration (CPR) <i class="fa-solid fa-chevron-down chevron"></i></a>
+                        <ul class="submenu">
+                            <li>
+                                <a href="#">Drug Products <i class="fa-solid fa-chevron-right chevron"></i></a>
+                            </li>
+                            <li>
+                                <a href="#">Food Products <i class="fa-solid fa-chevron-down chevron"></i></a>
+                                <ul class="submenu-level2">
+                                    <li><a href="#">All</a></li>
+                                    <li><a href="#" class="active">High Risk</a></li>
+                                    <li><a href="#">Medium Risk</a></li>
+                                    <li><a href="#">Low Risk</a></li>
+                                    <li><a href="#">Raw Material</a></li>
+                                </ul>
+                            </li>
+                             <li>
+                                <a href="#">Medical Device Products <i class="fa-solid fa-chevron-right chevron"></i></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <h1>High Risk Food Products</h1>
+            
+            <div class="content-panel">
+                <div class="search-bar">
+                    <div class="search-input-group">
+                        <input type="text" value="FR-4000014203352">
+                        <button class="search-btn">Search</button>
+                    </div>
+                    <div class="action-icons">
+                        <button class="icon-btn" title="Download"><i class="fa-solid fa-download"></i></button>
+                        <button class="icon-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        <button class="icon-btn" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                        <button class="icon-btn" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                        <button class="icon-btn filter-btn" title="Filter"><i class="fa-solid fa-filter"></i> <i class="fa-solid fa-caret-down"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-panel table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Registration Number</th>
+                            <th>Company Name</th>
+                            <th>Product Name</th>
+                            <th>Brand Name</th>
+                            <th>Type of Product</th>
+                            <th>Issuance Date</th>
+                            <th>Expiry Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><button class="view-btn">View</button></td>
+                            <td><mark>FR-4000014203352</mark></td>
+                            <td>BRO DOMENG'S</td>
+                            <td>YEMA CARAMEL</td>
+                            <td>BRO DOMENG'S</td>
+                            <td>High Risk Food Product</td>
+                            <td>05 March 2025</td>
+                            <td>05 March 2031</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+             <footer>
+                <p>© 2025 Food And Drug Administration Philippines. All Rights Reserved.</p>
+            </footer>
+        </main>
+    </div>
+
+</body>
+</html>
